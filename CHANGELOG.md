@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2eb744b] - 2026-12-29 13:13:04 IST
+
+- **Progression**: `050b375` --> `2eb744b`
+- **Old Commit Hash**: `050b375`
+- **New Commit Hash**: `2eb744b`
+- **Timestamp (IST)**: `2026-12-29 13:13:04 IST`
+- **Commit Message**: `add`
+
+### Progression Summary
+Added `.agents/skills.json` to register the existing `setup/.agents/skills` directory in Google Antigravity without duplicating the skill.
+Updated `setup/.agents/skills/commit-progression-changelog-builder/SKILL.md` in place with Safety Rules and Step 0 (read-only template audit).
+Added `.github/skills/commit/SKILL.md` (144 lines) in the same commit as staged.
+All existing changelog generation scripts (`update_changelog.py`) and two-commit workflow steps were preserved unchanged.
+
+### Keylogger Report
+No `.log` files are currently present in `setup/keylogger/Windows/logs/` (only `.gitkeep` exists).
+Therefore, no keylogger session transcript could be compared against this commit's staged changes.
+Start the Windows keylogger before future development sessions if you want automatic keylogger comparisons in `CHANGELOG.md`.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
