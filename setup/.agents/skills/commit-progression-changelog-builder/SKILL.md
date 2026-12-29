@@ -1,11 +1,12 @@
 ---
 name: commit-progression-changelog-builder
-description: Analyzes staged git changes and the latest log file in setup/keylogger/Windows/logs/, prompts the user for a commit message, commits the staged changes, prepends a progression entry (with 3-4 line Progression Summary and 3-4 line Keylogger Report) to CHANGELOG.md, creates a separate commit for CHANGELOG.md, and pushes both commits to origin.
+description: Runs the read-only template audit (/commit Step 1) and two-commit Git progression changelog workflow. Verifies repo structure, tools, agent wiring, and Git status before asking to commit; analyzes staged changes and the latest log file in setup/keylogger/Windows/logs/; prompts for a commit message; commits staged changes; prepends a progression entry to CHANGELOG.md in a separate commit; and pushes both commits to origin.
 ---
 
 # Commit Progression Changelog Builder
 
-Portable project-template skill for a two-commit Git progression workflow:
+Portable project-template skill for a read-only template audit and two-commit Git progression workflow:
+0. **Template Audit (Read-Only)**: Verifies repository structure, tools, agent wiring, and Git status before any commit.
 1. **Primary commit (`<new_commit>`)**: Commits the user's staged changes with their chosen commit message.
 2. **Automatic changelog commit (`<new_changelog_commit>`)**: Prepends a 3–4 line Progression Summary and a 3–4 line Keylogger Report to `CHANGELOG.md` and commits it separately.
 3. **Push to remote**: Pushes both commits to the configured Git remote (`origin`).
@@ -13,9 +14,31 @@ Portable project-template skill for a two-commit Git progression workflow:
 Commit chain across runs:
 `<old_commit_a> --> <old_changelog_commit_a> --> <new_commit> --> <new_changelog_commit>`
 
+## Safety Rules
+
+- Audit step is strictly **read-only**: never modify, stage, or commit files automatically.
+- Never execute destructive Git commands (e.g., force-push, hard reset).
+- Never expose API keys, credentials, secrets, or `android/local.properties`.
+- Report missing files, tools, and errors accurately.
+- Always wait for explicit user confirmation before performing any commit.
+
 ---
 
 ## Step-by-Step Workflow
+
+### Step 0: Audit the Template and Prepare a Baseline Commit (Read-Only)
+1. **Repository Structure**: List files only inside `Source-Code/`, `apk/`, `assets/`, and `setup/`, excluding `.dart_tool/`, `build/`, `.idea/`, `*.iml`, and `android/local.properties`.
+2. **Development Tools Status**: Check `flutter --version`, `git --version`, `python --version`, `adb devices`, and whether OpenCode is configured (`opencode.json`). Report as a `PASS` / `MISSING` table.
+3. **Agent Configuration Status**: Verify these exact files exist:
+   - `setup/.agents/skills/commit-progression-changelog-builder/SKILL.md`
+   - `setup/AGENTS.md`
+   - `setup/COMMIT_COMMAND.md`
+   - `opencode.json`
+   - `setup/keylogger/Windows/logs/.gitkeep`
+4. **Git Audit**: Check current branch, remote `origin`, staged files, unstaged modifications, untracked files, and uncommitted changes.
+5. **Report & Confirm**: Display the complete audit report (repository structure, tools status, agent configuration status, Git status, `PASS` / `MISSING` summary, and any issues requiring attention). Then ask:
+   *"Commit these files?"*
+   Do not modify, stage, or commit any file in this step. Wait for explicit user confirmation before continuing.
 
 ### Step 1: Pre-Flight Gate Check (Staged Files)
 Run:
